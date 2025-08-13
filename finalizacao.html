@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Finalização da Compra</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="finalizacao-container">
+    <a href="index.html" class="btn-voltar">Voltar</a>
+    <h1 class="titulo-finalizacao">Finalizar Compra</h1>
+
+    <div class="barra-progresso">
+      <div class="etapa ativa" data-step="1">Pagamento</div>
+    </div>
+
+    <!-- Etapa Pagamento -->
+    <form id="form-pagamento" class="form-etapa">
+      <label for="nome-cartao">Nome no Cartão</label>
+      <input type="text" id="nome-cartao" name="nome-cartao" required placeholder="Como no cartão">
+
+      <label for="numero-cartao">Número do Cartão</label>
+      <input type="text" id="numero-cartao" name="numero-cartao" required placeholder="0000 0000 0000 0000">
+
+      <label for="validade-cartao">Validade</label>
+      <input type="text" id="validade-cartao" name="validade-cartao" placeholder="MM/AA" maxlength="5" required>
+
+      <label for="cvv-cartao">CVV</label>
+      <input type="password" id="cvv-cartao" name="cvv-cartao" maxlength="3" pattern="\d{3}" required placeholder="•••">
+
+      <button type="button" id="btn-proximo" class="btn-finalizacao">Finalizar Compra</button>
+    </form>
+  </div>
+
+  <!-- Modal de confirmação -->
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Compra Realizada!</h2>
+      <p>Obrigado pela sua compra!</p>
+      <p>Você será redirecionado para a página inicial.</p>
+    </div>
+  </div>
+
+  <script>
+    const btnProximo = document.getElementById('btn-proximo');
+    const formPagamento = document.getElementById('form-pagamento');
+    const modal = document.getElementById('confirmModal');
+    const closeBtn = document.querySelector('.close');
+    const validadeInput = document.getElementById('validade-cartao');
+    const numeroCartao = document.getElementById('numero-cartao');
+
+    // Máscara para a data de validade (MM/AA)
+    validadeInput.addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      
+      if (value.length > 2) {
+        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+      }
+      
+      e.target.value = value;
+    });
+
+    // Máscara para número do cartão (formato 0000 0000 0000 0000)
+    numeroCartao.addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\s+/g, '').replace(/\D/g, '');
+      let formatted = '';
+      
+      for (let i = 0; i < value.length; i++) {
+        if (i > 0 && i % 4 === 0) {
+          formatted += ' ';
+        }
+        formatted += value[i];
+      }
+      
+      e.target.value = formatted.substring(0, 19);
+    });
+
+    // Validação do formulário e exibição do modal
+    btnProximo.addEventListener('click', () => {
+      if (formPagamento.reportValidity()) {
+        // Mostra o modal de confirmação
+        modal.style.display = 'block';
+        
+        // Depois de 3 segundos, redireciona para a página inicial
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 3000);
+      }
+    });
+
+    // Fecha o modal se clicar no X
+    closeBtn.addEventListener('click', () => {
+      modal.style.display = 'none';
+      window.location.href = 'index.html';
+    });
+
+    // Fecha o modal se clicar fora dele
+    window.addEventListener('click', (event) => {
+      if (event.target == modal) {
+        modal.style.display = 'none';
+        window.location.href = 'index.html';
+      }
+    });
+  </script>
+</body>
+</html>

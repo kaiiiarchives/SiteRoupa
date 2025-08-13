@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Entrega e Frete</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <nav>
+    <h1>Entrega e Frete</h1>
+    <a href="index.html">← Voltar para produtos</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Informe seu CEP para calcular o frete</h2>
+  <form id="form-frete">
+    <input type="text" id="cep" placeholder="CEP (somente números)" maxlength="8" pattern="[0-9]{8}" required />
+    <button type="submit">Calcular Frete</button>
+  </form>
+
+  <div id="resultado-frete" style="margin-top: 20px;"></div>
+
+    <a href="finalizacao.html" class="btn-avancar" id="btn-avancar-pagamento">Finalizar Pedido</a>
+</main>
+
+<script>
+  const formFrete = document.getElementById('form-frete');
+  const resultadoFrete = document.getElementById('resultado-frete');
+  const btnProsseguir = document.getElementById('btn-prosseguir');
+
+  // Simples função para calcular frete baseado no CEP (simulação)
+  // Exemplo: CEP começa com '1' frete = R$ 20, '2' frete = R$ 15, outro = R$ 30
+  function calcularFrete(cep) {
+    if (cep.startsWith('1')) return 20.0;
+    if (cep.startsWith('2')) return 15.0;
+    return 30.0;
+  }
+
+  formFrete.onsubmit = e => {
+    e.preventDefault();
+    const cep = document.getElementById('cep').value;
+
+    // Validar cep simples (8 dígitos numéricos)
+    if (!/^\d{8}$/.test(cep)) {
+      resultadoFrete.innerHTML = "<p style='color:red;'>CEP inválido. Use somente números, 8 dígitos.</p>";
+      btnProsseguir.style.display = 'none';
+      return;
+    }
+
+    const frete = calcularFrete(cep);
+    resultadoFrete.innerHTML = `<p>Frete para CEP ${cep}: <strong>R$ ${frete.toFixed(2)}</strong></p>`;
+    btnProsseguir.style.display = 'inline-block';
+
+    // Você pode salvar o valor do frete para usar na finalização do pedido
+    localStorage.setItem('frete', frete.toFixed(2));
+  };
+
+  btnProsseguir.onclick = () => {
+    window.location.href = 'finalizacao.html';
+  };
+</script>
+
+</body>
+</html>

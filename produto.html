@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Detalhes do Produto</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1 id="nome-produto"></h1>
+  <a href="index.html" class="btn-voltar"> Voltar</a>
+  <button id="abrir-carrinho" class="btn-carrinho">Carrinho (<span id="contador-carrinho">0</span>)</button>
+</header>
+
+<main class="detalhe-produto">
+  <div class="galeria-principal-container">
+    <button id="btn-esquerda" class="btn-seta">&#10094;</button>
+    <img id="imagem-principal" src="" alt="Imagem do produto" />
+    <button id="btn-direita" class="btn-seta">&#10095;</button>
+  </div>
+
+  <div id="galeria-miniaturas" class="galeria-miniaturas"></div>
+
+  <div class="descricao-produto">
+    <p id="descricao-produto"></p>
+
+    <p><strong>Preço:</strong> R$ <span id="preco-produto"></span></p>
+
+    <div class="tamanhos">
+      <p><strong>Tamanhos:</strong></p>
+      <div id="lista-tamanhos"></div>
+    </div>
+
+    <button id="btn-adicionar-carrinho" disabled>Adicionar ao Carrinho</button>
+  </div>
+</main>
+
+<!-- Modal Carrinho Lateral -->
+<div id="modal-carrinho" class="modal-carrinho">
+  <div class="conteudo-carrinho">
+    <button id="fechar-carrinho">Fechar</button>
+    <h2>Carrinho</h2>
+    <ul id="lista-carrinho"></ul>
+    <p id="total-carrinho">Total: R$ 0,00</p>
+    <a href="finalizacao.html" class="btn-avancar" id="btn-avancar-pagamento">Avançar para Pagamento</a>
+  </div>
+</div>
+
+<script src="carrinho.js"></script>
+<script>
+  // Mesmos dados dos produtos - poderia vir do backend ou api real
+  const produtos = [
+    {
+      id: 1,
+      nome: "Calça Masculina Azul e Branca",
+      preco: 300.00,
+      imagens: [
+        "https://artwalk.vtexassets.com/arquivos/ids/568817-1200-auto?v=638772969700930000&width=1200&height=auto&aspect=true",
+        "https://artwalk.vtexassets.com/arquivos/ids/568818-1200-auto?v=638772969701100000&width=1200&height=auto&aspect=true",
+        "https://artwalk.vtexassets.com/arquivos/ids/568819-1200-auto?v=638772969701270000&width=1200&height=auto&aspect=true",
+        "https://artwalk.vtexassets.com/arquivos/ids/568821-1200-auto?v=638772969701730000&width=1200&height=auto&aspect=true",
+        "https://artwalk.vtexassets.com/arquivos/ids/568820-1200-auto?v=638772969701400000&width=1200&height=auto&aspect=true"
+      ],
+      descricao: "Calça adidas Adibreak Masculino: Conforto e estilo se unem nesta calça. Feita com tecido Tricot e brushed back, proporciona liberdade de movimento e um visual descolado. Ideal para qualquer ocasião e estilo.",
+      tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: false, G2: false }
+    },
+
+    {
+      id: 2,
+      nome: "Calça Feminina Preta com Detalhe Estampado",
+      preco: 250.00,
+      imagens: [
+        "https://static.zattini.com.br/produtos/calca-estampada-roxo-adidas/06/FB8-6679-006/FB8-6679-006_zoom4.jpg?ts=1693929775&ims=1088x",
+        "https://static.zattini.com.br/produtos/calca-estampada-roxo-adidas/06/FB8-6679-006/FB8-6679-006_zoom5.jpg?ts=1693929775&ims=1088x",
+        "https://imgcentauro-a.akamaihd.net/800x800/M11QDQ02A2.jpg",
+        "https://imgcentauro-a.akamaihd.net/800x800/M11QDQ02A1.jpg",
+        "https://imgcentauro-a.akamaihd.net/800x800/M11QDQ02A3.jpg"
+      ],
+      descricao: "Depois do dia de treinar pernas, vem a diversão. Relaxe com o conforto desta calça, seja para descansar depois da academia ou cumprir as suas tarefas cotidianas. O tecido macio misto de algodão oferece conforto o dia todo, melhorado ainda mais pela cintura alta. Claro, a estrela do show são as vibrantes Três Listras. Nossos produtos em algodão apoiam a plantação mais sustentável dessa matéria-prima.",
+      tamanhos: { PP: true, P: true, M: true, G: true, GG: false, G1: false, G2: false }
+    },
+
+     {
+     id: 3,
+      nome: "Calça Masculina Cargo Bege",
+      preco: 174.90,
+      imagens: [
+        "https://http2.mlstatic.com/D_NQ_NP_2X_988625-MLB84046728139_042025-F-calcas-masculinas-coloridas-cargo-ziper-bolsos-elastico.webp",
+        "https://http2.mlstatic.com/D_NQ_NP_2X_912992-MLB84046728107_042025-F-calcas-masculinas-coloridas-cargo-ziper-bolsos-elastico.webp",
+        "https://http2.mlstatic.com/D_NQ_NP_2X_833768-MLB84046727999_042025-F-calcas-masculinas-coloridas-cargo-ziper-bolsos-elastico.webp",
+        "https://http2.mlstatic.com/D_NQ_NP_2X_912992-MLB84046728107_042025-F-calcas-masculinas-coloridas-cargo-ziper-bolsos-elastico.webp",       
+      ],
+      descricao: "A Calça Casual Cargo Skate é ideal para o skate e o dia a dia. Feita em sarja 100% algodão, tem tecido leve e confortável. Possui seis bolsos funcionais, fechamento por cordão e barra soltinha, unindo estilo e praticidade.",
+      tamanhos: { PP: false, P: false, M: true, G: true, GG: true, G1: true, G2: true }
+    },
+
+    {
+      id: 4,
+      nome: "Calça Moletom Verde Feminina ",
+      preco: 315.00,
+      imagens: [
+        "https://fieroshop.vtexassets.com/arquivos/ids/184416/calca-em-moletom-com-cos-em-elastico-e-cordao-de-ajuste.jpg?v=638750647859300000",
+        "https://fieroshop.vtexassets.com/arquivos/ids/184417/moletom-fiero-enjoy-your-winter-moments.jpg?v=638750647859300000",
+        "https://fieroshop.vtexassets.com/arquivos/ids/184418/calca-de-moletom-feminina-verde-oliva-winter-moments.jpg?v=638750647859300000",
+        "https://fieroshop.vtexassets.com/arquivos/ids/184420/calca-moletom-com-ajuste-na-cintura.jpg?v=638750647859300000"
+    ],
+    descricao: "Calça jogger verde oliva, prática e confortável, com punhos no tornozelo, elástico e cordões para ajuste, além de bolsos frontais e traseiro. Feita em tecido macio e resistente, com algodão, poliéster e elastano, oferece flexibilidade, durabilidade e proteção solar UV50+. Ideal para um look versátil e fácil de combinar.",
+      tamanhos: { PP: true, P: true, M: true, G: false, GG: false, G1: false, G2: false }
+    },
+
+    {
+      id: 5, /*Falta descrição*/
+      nome: "Calça Feminina Pantalona Jeans",
+      preco: 459.90,
+      imagens: [
+        "https://d1ug6lpn0d6ze6.cloudfront.net/Custom/Content/Products/22/28/2228865_calca-le-lis-pantalona-fran-feminina-18-08-6033_z1_638823167935114353.webp",
+        "https://d1ug6lpn0d6ze6.cloudfront.net/Custom/Content/Products/22/28/2228865_calca-le-lis-pantalona-fran-feminina-18-08-6033_z2_638823167975181731.webp",
+        "https://d1ug6lpn0d6ze6.cloudfront.net/Custom/Content/Products/22/28/2228865_calca-le-lis-pantalona-fran-feminina-18-08-6033_z3_638823168012469675.webp",
+        "https://d1ug6lpn0d6ze6.cloudfront.net/Custom/Content/Products/22/28/2228865_calca-le-lis-pantalona-fran-feminina-18-08-6033_z4_638823168051972902.webp",       
+      ],
+      descricao: "Com modelagem ampla e cintura média, esta calça jeans oferece conforto e estilo. A lavagem clara com leve desgaste dá um toque retrô moderno. Ideal para compor looks casuais e versáteis.",
+      tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: false, G2: false }
+    },
+
+    {
+      id: 6, 
+      nome: "Calça Moletom Preta Unissex",
+      preco: 459.90,
+      imagens: [
+        "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/88611370-55da-4ba5-b28e-7787cc1a6c6d/W+NSW+CLUB+FLC+MR+PANT+CARGO.png",
+        "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/8b62e19e-ac0d-4dcb-9b30-3c517d9704de/W+NSW+CLUB+FLC+MR+PANT+CARGO.png",
+        "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/94ae8e26-b6fb-42fe-ae5e-3e51fb071b5f/W+NSW+CLUB+FLC+MR+PANT+CARGO.png",
+        "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/8525558d-fc0a-442e-9cee-91533b358691/W+NSW+CLUB+FLC+MR+PANT+CARGO.png",
+        "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/5a5549b7-2897-41c9-8f17-231985e32c28/W+NSW+CLUB+FLC+MR+PANT+CARGO.png",
+     ],
+      descricao: "Calça moletom preta unissex feita com 80% algodão e 20% poliéster 100% reciclado, produzido a partir de garrafas plásticas recicladas. Além de sustentável, o tecido reduz emissões de carbono e ajuda a diminuir o lixo plástico, garantindo conforto e qualidade.",
+      tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+    },
+
+    {
+      id: 7,
+      nome: "calça sarja oversized com elástico na barra",
+      preco: 200.00,
+      imagens: [
+        "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F55%2F1155445_calca-sarja-oversized-ca-malu-2-101395671_l1_638803266604367170.webp&w=384&q=100",
+        "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F55%2F1155445_calca-sarja-oversized-ca-malu-2-101395671_l6_638803267000007959.webp&w=384&q=100",
+        "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F55%2F1155445_calca-sarja-oversized-ca-malu-2-101395671_l4_638803266951971977.webp&w=384&q=100",
+        "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F55%2F1155445_calca-sarja-oversized-ca-malu-2-101395671_l3_638803266928415825.webp&w=384&q=100",
+        "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F55%2F1155445_calca-sarja-oversized-ca-malu-2-101395671_l2_638803266903985953.webp&w=384&q=100"
+    ],
+    descricao: "Conforto e estilo em uma só peça. Com modelagem ampla e cós elástico, essa calça é perfeita para o dia a dia ou produções casuais esportivas. O tecido leve e fluido garante liberdade de movimento com muito charme.",
+    tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+    },
+
+    {
+      id: 8,
+      nome: "Calça Super Baggy em Jeans",
+      preco: 199.90,
+      imagens: [
+        "https://img.lojasrenner.com.br/item/929393051/original/3.jpg",
+        "https://img.lojasrenner.com.br/item/929393051/original/4.jpg",
+        "https://img.lojasrenner.com.br/item/929393051/original/6.jpg",
+        "https://img.lojasrenner.com.br/item/929393051/original/13.jpg",
+        "https://img.lojasrenner.com.br/item/929393051/original/14.jpg",
+    ],
+    descricao: "Calça super baggy em jeans com bolso faca frontal, confeccionada em jeans, bolsos frente e costas e sem estampa.",
+    tamanhos: { 38: true, 40: true, 42: true, 44: true, 46: true, 48: false }
+    },
+    {
+      id: 9,
+      nome: "Calça de Moletom Feminina Reta",
+      preco: 199.90,
+      imagens: [
+          "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F44%2F1144121_calca-moletom-mescla-101214825_l4_638729610624410016.webp&w=750&q=100",
+          "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F44%2F1144121_calca-moletom-mescla-101214825_l1_638729610501761947.webp&w=750&q=100",
+          "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F44%2F1144121_calca-moletom-mescla-101214825_l2_638729610563862661.webp&w=750&q=100",
+          "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F44%2F1144121_calca-moletom-mescla-101214825_l5_638729610666299273.webp&w=750&q=100",
+          "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F44%2F1144121_calca-moletom-mescla-101214825_l3_638729610593925647.webp&w=750&q=100"
+
+      ],
+      descricao: "Calça super baggy em jeans com bolso faca frontal, confeccionada em jeans, bolsos frente e costas e sem estampa.",
+      tamanhos: { P: true, M: true, G: true, GG: true, G1: true, G2: false }
+    },
+            {
+              id: 10,
+              nome: "Calça Moletom OVCM Patch Cinza",
+              preco: 95.00,
+              imagens: [
+                "https://www.overcome.com.br/cdn/shop/products/01-compressed_d342f917-65b0-4f91-bf23-836ee81d4ad2.jpg?v=1654002984",
+                "https://www.overcome.com.br/cdn/shop/products/03-compressed_c0dd6203-5417-4bec-a79d-4e2bdd0bcb9a.jpg?v=1668027613",
+                "https://www.overcome.com.br/cdn/shop/products/02-compressed_09a2f0d6-1a2e-40a3-906a-c5c6666e52eb.jpg?v=1668027613"
+              ],
+              categoria: "masculino",
+              tamanhos: { P: true, M: true, G: true, GG: true, G1: true, G2: false }
+            },
+            {
+              id: 11,
+              nome: "Tênis Adidas Superstar Core Black",
+              preco: 340.90,
+              imagens: [
+                "https://yourid.jetassets.com.br/produto/multifotos/hd/20240822131449_9890990110_DZ.jpg?ims=fit-in/1500x/filters:quality(100):format(webp)",
+                "https://yourid.jetassets.com.br/produto/multifotos/hd/20240822131449_7205992795_DMZ.jpg?ims=fit-in/1500x/filters:quality(100):format(webp)",
+                "https://yourid.jetassets.com.br/produto/multifotos/hd/20240822131450_5313994687_DMZ.jpg?ims=fit-in/1500x/filters:quality(100):format(webp)"
+              ],
+              categoria: ["masculino", "feminino"],
+              descricao: "Feito para o basquete, adotado pelo hip hop e pelo skate, o Superstar clássico de couro mudou o jogo no momento em que ele saiu das quadras.",
+              tamanhos: { 38: true, 39: true, 40: true, 41: true, 42: true, 43: false, 44: true, 45: true, 46: true, 48: false }
+
+            },
+            {
+              id: 12,
+              nome: "ASICS Tênis feminino Gel-1130, Creme/cinza argila",
+              preco: 580.90,
+              imagens: [
+                "https://cdn-images.farfetch-contents.com/24/94/83/73/24948373_55190144_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/24/94/83/73/24948373_55190143_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/24/94/83/73/24948373_55190150_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/24/94/83/73/24948373_55190161_1000.jpg"
+              ],
+              categoria: "feminino",
+              descricao: "Abrangendo décadas de evolução no design, o GEL-1130™ presta homenagem à nona iteração da série GEL-1000™. O tênis de corrida estável de 2008 oferece suporte, onde quer que sua mente o leve.",
+              tamanhos: { 36: true, 37: false, 38: true, 39: true, 40: true, 41: true, 42: true, 43: true, 44: true, 45: true, 46: true }
+            },
+            {
+              id: 13,
+              nome: "KILLWINNER Tênis Streetwear vermelho",
+              preco: 400.00,
+              imagens: [
+                "https://cdn.shopify.com/s/files/1/0066/0360/4086/files/0bb79c6bfe4246de97605af395bbbe67.jpg?v=1742539941",
+                "https://cdn.shopify.com/s/files/1/0066/0360/4086/files/68e68546ef93429eb31aa47d872c698a.jpg?v=1742539941",
+                "https://cdn.shopify.com/s/files/1/0066/0360/4086/files/c1587686aa064003bf97e81406165f59.jpg?v=1742539941",
+                "https://cdn.shopify.com/s/files/1/0066/0360/4086/files/65c4ba26ee644086b1ab93ab3fcb3862.jpg?v=1742539941",
+                "https://cdn.shopify.com/s/files/1/0066/0360/4086/files/9392b883b3c94fa3a13a530bf3d79fd3.jpg?v=1742539941"
+              ],
+              categoria: ["masculino", "feminino"],
+              tamanhos: { 38: true, 40: true, 42: true, 44: true, 46: true, 48: false }
+            },
+            {
+              id: 14,
+              nome: "Tênis Chuck Taylor All Star Cx Exp2 Converse A07199C PRETO",
+              preco: 300.00,
+              imagens: [
+                "https://cloviscalcados.vteximg.com.br/arquivos/ids/1244989-512-512/Tenis-Chuck-Taylor-All-Star-Cx-Exp2-Converse-A07199C-0327199_001-02.jpg?v=638793907342030000",
+                "https://cloviscalcados.vteximg.com.br/arquivos/ids/1244992-512-512/Tenis-Chuck-Taylor-All-Star-Cx-Exp2-Converse-A07199C-0327199_001-05.jpg?v=638793907573430000",
+                "https://cloviscalcados.vteximg.com.br/arquivos/ids/1244990-512-512/Tenis-Chuck-Taylor-All-Star-Cx-Exp2-Converse-A07199C-0327199_001-03.jpg?v=638793907354970000",
+                "https://cloviscalcados.vteximg.com.br/arquivos/ids/1244988-512-512/Tenis-Chuck-Taylor-All-Star-Cx-Exp2-Converse-A07199C-0327199_001-01.jpg?v=638793907326100000",
+                "https://cloviscalcados.vteximg.com.br/arquivos/ids/1244991-512-512/Tenis-Chuck-Taylor-All-Star-Cx-Exp2-Converse-A07199C-0327199_001-04.jpg?v=638793907546400000"
+              ],
+              categoria: "masculino",
+              tamanhos: { 38: true, 40: true, 42: true, 44: true, 46: true, 48: false }
+            },
+            {
+              id: 15,
+              nome: "Tênis Wayvee 2.0 Skate Brown",
+              preco: 500.00,
+              imagens: [
+                "https://secure-static.vans.com.br/medias/sys_master/vans/vans/h86/h06/h00/h00/12447246942238/1004600200001U-02-BASEIMAGE-Hires.jpg",
+                "https://secure-static.vans.com.br/medias/sys_master/vans/vans/h0f/h49/h00/h00/12447246614558/1004600200001U-01-BASEIMAGE-Hires.jpg",
+                "https://secure-static.vans.com.br/medias/sys_master/vans/vans/h71/hb1/h00/h00/12447247269918/1004600200001U-03-BASEIMAGE-Hires.jpg",
+                "https://secure-static.vans.com.br/medias/sys_master/vans/vans/h5b/hb9/h00/h00/12447247597598/1004600200001U-04-BASEIMAGE-Hires.jpg"
+              ],
+              categoria: ["masculino", "feminino"],
+              tamanhos: { 38: true, 40: true, 42: true, 44: true, 46: true, 48: false }
+            },
+            {
+              id: 16,
+              nome: "Miss Z",
+              preco: 5500.00,
+              imagens: [
+                "https://us.christianlouboutin.com/media/catalog/product/cache/c8e9b72c512eaa31cd76a11d9f425a9e/1/2/1250939b439-1250939b439-hover-ecommerce-christianlouboutin-missz-1250939_b439_2_1200x1200_202504120053.jpg",
+                "https://us.christianlouboutin.com/media/catalog/product/cache/c8e9b72c512eaa31cd76a11d9f425a9e/1/2/1250939b439-1250939b439-main_image-ecommerce-christianlouboutin-missz-1250939_b439_1_1200x1200.jpg",
+                "https://us.christianlouboutin.com/media/catalog/product/cache/c8e9b72c512eaa31cd76a11d9f425a9e/1/2/1250939b439-1250939b439-additional_2-ecommerce-christianlouboutin-missz-1250939_b439_4_1200x1200_202504120053.jpg",
+                "https://us.christianlouboutin.com/media/catalog/product/cache/c8e9b72c512eaa31cd76a11d9f425a9e/1/2/1250939b439-1250939b439-additional_1-ecommerce-christianlouboutin-missz-1250939_b439_3_1200x1200_202504120053.jpg",
+                "https://us.christianlouboutin.com/media/catalog/product/cache/c8e9b72c512eaa31cd76a11d9f425a9e/1/2/1250939b439-1250939b439-additional_3-ecommerce-christianlouboutin-missz-1250939_b439_5_1200x1200_202504120053.jpg"
+              ],
+              categoria: "feminino",
+              tamanhos: { 38: true, 40: true, 42: true, 44: true, 46: true, 48: false }
+            },
+            {
+              id: 17,
+              nome: "Sapato Medusa Aevitas com salto 155mm",
+              preco: 3000.00,
+              imagens: [
+                "https://cdn-images.farfetch-contents.com/19/24/60/67/19246067_43671574_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/19/24/60/67/19246067_43672325_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/19/24/60/67/19246067_43670392_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/19/24/60/67/19246067_43670390_1000.jpg"
+              ],
+              categoria: "feminino",
+              tamanhos: { 38: true, 40: true, 42: true, 44: true, 46: true, 48: false }
+            },
+            {
+              id: 18,
+              nome: "Saia com estampa gráfica",
+              preco: 1000.00,
+              imagens: [
+                "https://cdn-images.farfetch-contents.com/28/31/23/22/28312322_59018902_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/28/31/23/22/28312322_59018893_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/28/31/23/22/28312322_59018900_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/28/31/23/22/28312322_59018882_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/28/31/23/22/28312322_59018877_1000.jpg"
+              ],
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 19,
+              nome: "Blusa de popeline com transpasse",
+              preco: 800.00,
+              imagens: [
+                "https://cdn-images.farfetch-contents.com/27/68/56/96/27685696_57579308_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/27/68/56/96/27685696_57579321_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/27/68/56/96/27685696_57579314_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/27/68/56/96/27685696_57579296_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/27/68/56/96/27685696_57579303_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/27/68/56/96/27685696_57579304_1000.jpg"
+              ],
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 20,
+              nome: "Camiseta com logo Arrow",
+              preco: 500.00,
+              imagens: [
+                "https://cdn-images.farfetch-contents.com/25/83/67/89/25836789_57442727_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/25/83/67/89/25836789_57442718_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/25/83/67/89/25836789_57442731_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/25/83/67/89/25836789_57442729_1000.jpg"
+              ],
+              categoria: "masculino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 21,
+              nome: "Camiseta T-Adjust-Bigoval",
+              preco: 600.00,
+              imagens: [
+                "https://cdn-images.farfetch-contents.com/25/74/51/91/25745191_55780860_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/25/74/51/91/25745191_55780859_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/25/74/51/91/25745191_55780872_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/25/74/51/91/25745191_55780871_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/25/74/51/91/25745191_55780862_1000.jpg"
+              ],
+              categoria: "masculino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 22,
+              nome: "Camiseta com estampa de slogan",
+              preco: 300.00,
+              imagens: [
+                "https://cdn-images.farfetch-contents.com/28/31/12/05/28311205_57781160_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/28/31/12/05/28311205_57781163_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/28/31/12/05/28311205_57781162_1000.jpg",
+                "https://cdn-images.farfetch-contents.com/28/31/12/05/28311205_57781169_1000.jpg"
+              ],
+              categoria: "masculino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 23,
+              nome: "Camiseta box preta estonada blazing",
+              preco: 100.00,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F49%2F1149289_camiseta-mc-box-estonada-fc-silk-colorido-a-definir-101296912_l4_638780808478878272.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F49%2F1149289_camiseta-mc-box-estonada-fc-silk-colorido-a-definir-101296912_l6_638780808525560493.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F49%2F1149289_camiseta-mc-box-estonada-fc-silk-colorido-a-definir-101296912_l3_638780808453747989.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F49%2F1149289_camiseta-mc-box-estonada-fc-silk-colorido-a-definir-101296912_l7_638780808548171638.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F49%2F1149289_camiseta-mc-box-estonada-fc-silk-colorido-a-definir-101296912_l1_638780808400333489.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F49%2F1149289_camiseta-mc-box-estonada-fc-silk-colorido-a-definir-101296912_l2_638780808431844253.webp&w=750&q=100"
+              ],
+              descricao: "Camiseta de manga curta preta com lavagem estonada com estampa de fogo e escrito 'blazing' nas costas e escrito menor na frente. Na modelagem box, que possui caimento amplo e mais 'quadrado'",
+              categoria: "masculino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 24,
+              nome: "Blusa em Crepe com Gola Padre e Contraste na Manga Preto",
+              preco: 139.90,
+              imagens: [
+                "https://img.lojasrenner.com.br/item/929171132/original/3.jpg",
+                "https://img.lojasrenner.com.br/item/929171132/original/4.jpg",
+                "https://img.lojasrenner.com.br/item/929171132/original/5.jpg",
+                "https://img.lojasrenner.com.br/item/929171132/original/7.jpg",
+                "https://img.lojasrenner.com.br/item/929171132/original/13.jpg",
+                "https://img.lojasrenner.com.br/item/929171132/original/14.jpg"
+              ],
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 25,
+              nome: "Camiseta em Algodão Estampa Mickey e Minnie Curve",
+              preco: 99.80,
+              imagens: [
+                "https://img.lojasrenner.com.br/item/929449149/original/4.jpg",
+                "https://img.lojasrenner.com.br/item/929449149/original/3.jpg",
+                "https://img.lojasrenner.com.br/item/929449149/original/2.jpg",
+                "https://img.lojasrenner.com.br/item/929449149/original/13.jpg",
+                "https://img.lojasrenner.com.br/item/929449149/original/14.jpg",
+                "https://img.lojasrenner.com.br/item/929449149/original/15.jpg"
+              ],
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 26,
+              nome: "Camiseta feminina de algodão born in the 90s off White",
+              preco: 79.90,
+              imagens: [
+                "https://cea.vtexassets.com/arquivos/ids/59207139-1200-auto?v=638749028983030000&width=1200&height=auto&aspect=true",
+                "https://cea.vtexassets.com/arquivos/ids/59207136-1200-auto?v=638749028975370000&width=1200&height=auto&aspect=true",
+                "https://cea.vtexassets.com/arquivos/ids/59207138-1200-auto?v=638749028980370000&width=1200&height=auto&aspect=true",
+                "https://cea.vtexassets.com/arquivos/ids/59207139-1200-auto?v=638749028983030000&width=1200&height=auto&aspect=true",
+                "https://cea.vtexassets.com/arquivos/ids/59207140-1200-auto?v=638749028985230000&width=1200&height=auto&aspect=true",
+                "https://cea.vtexassets.com/arquivos/ids/59207141-1200-auto?v=638749028989470000&width=1200&height=auto&aspect=true"
+              ],
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 27,
+              nome: "Vestido midi florido alcinha",
+              preco: 239.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F45%2F1145397_vestido-decote-estruturado-cropped-liberty-fundo-marinho-101231254_l2_638792007932467496.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F45%2F1145397_vestido-decote-estruturado-cropped-liberty-fundo-marinho-101231254_l1_638792007872730828.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F45%2F1145397_vestido-decote-estruturado-cropped-liberty-fundo-marinho-101231254_l3_638792007956093029.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F45%2F1145397_vestido-decote-estruturado-cropped-liberty-fundo-marinho-101231254_l4_638792007981512320.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F45%2F1145397_vestido-decote-estruturado-cropped-liberty-fundo-marinho-101231254_l5_638792008005539840.webp&w=750&q=100"
+              ],
+              descricao: "Vestido midi com estampa florida e fundo marinho, com decote estruturado, alcinhas com amarração, fenda atrás e franzido lateral",
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 28,
+              nome: "Vestido em tule manchado azul",
+              preco: 145.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F48%2F1148635_vestido-tule-cropped-azul-e-cinzas-101282094_l1_638694169870090619.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F48%2F1148635_vestido-tule-cropped-azul-e-cinzas-101282094_l4_638694169940952633.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F48%2F1148635_vestido-tule-cropped-azul-e-cinzas-101282094_l3_638694169920239443.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F48%2F1148635_vestido-tule-cropped-azul-e-cinzas-101282094_l2_638694169897562587.webp&w=750&q=100"
+              ],
+              descricao: "Vestido midi alongado em tule levinho com forro e estampa na tendência 'manchada' com tons de azul e creme. Alças finas reguláveis e decote levemente solto no estilo degagê.",
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 29,
+              nome: "Saia curta em suede com amarração",
+              preco: 199.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151215_saia-ca-curta-suede-amarracao-101355871_l1_638823224451743380.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151215_saia-ca-curta-suede-amarracao-101355871_l3_638823224500356793.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151215_saia-ca-curta-suede-amarracao-101355871_l4_638823224524555471.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151215_saia-ca-curta-suede-amarracao-101355871_l5_638823224549510710.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151215_saia-ca-curta-suede-amarracao-101355871_l2_638823224476779953.webp&w=750&q=100"
+              ],
+              descricao: "Saia curta de cintura alta em suede marrom com amarração na lateral",
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 30,
+              nome: "Saia midi tule estampa cobra",
+              preco: 159.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151217_saia-ca-tule-cropped-estampa-x-101355775_l1_638823235618709677.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151217_saia-ca-tule-cropped-estampa-x-101355775_l2_638823235642668228.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151217_saia-ca-tule-cropped-estampa-x-101355775_l3_638823235666800227.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151217_saia-ca-tule-cropped-estampa-x-101355775_l4_638823235689674544.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151217_saia-ca-tule-cropped-estampa-x-101355775_l5_638823235714862790.webp&w=750&q=100"
+              ],
+              descricao: "saia de cintura alta em tecido preto sobreposto com tule com estampa de escamas de cobra",
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 31,
+              nome: "Saia cargo em sarja estampada",
+              preco: 199.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151709_saia-sarja-cargo-cm-nena-101361892_l1_638823242719080673.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151709_saia-sarja-cargo-cm-nena-101361892_l2_638823242750000316.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151709_saia-sarja-cargo-cm-nena-101361892_l3_638823242783865217.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151709_saia-sarja-cargo-cm-nena-101361892_l4_638823242823284425.webp&w=750&q=100"
+              ],
+              descricao: "saia curta de cintura alta em sarja bege com estampa preta, com bolsos cargo, na tendência utilitária.",
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 32,
+              nome: "Saia curta risca de giz",
+              preco: 259.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151209_saia-ca-curta-risca-de-giz-101355628_l1_638823201871455464.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151209_saia-ca-curta-risca-de-giz-101355628_l3_638823201917136794.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151209_saia-ca-curta-risca-de-giz-101355628_l4_638823201940799374.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151209_saia-ca-curta-risca-de-giz-101355628_l5_638823201964756171.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F51%2F1151209_saia-ca-curta-risca-de-giz-101355628_l2_638823201895539431.webp&w=750&q=100"
+              ],
+              descricao: "saia curta de cintura alta, em preto com listras finas brancas, estilo risca de giz, com fendas laterais e zíper invisível atrás",
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 33,
+              nome: "Saia midi poliamida com franzido",
+              preco: 75.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F39%2F1139828_saia-midi-poliamida-com-franzido_l1_638544983775158119.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F39%2F1139828_saia-midi-poliamida-com-franzido_l4_638544983877613272.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F39%2F1139828_saia-midi-poliamida-com-franzido_l3_638544983844064972.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F39%2F1139828_saia-midi-poliamida-com-franzido_l2_638544983805158444.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F39%2F1139828_saia-midi-poliamida-com-franzido_l5_638544983914644819.webp&w=750&q=100"
+              ],
+              descricao: "saia midi de cintura alta com franzido na lateral. em poliamida com elastano, tendo elasticidade e toque super macio",
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 34,
+              nome: "Ecobag off-white estampa de pizza",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F77%2F1177352_ecobag-estampa-de-pizza-101453156_l1_638841380896116076.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F77%2F1177352_ecobag-estampa-de-pizza-101453156_l2_638841380925141013.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F77%2F1177352_ecobag-estampa-de-pizza-101453156_l3_638841380953190449.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F77%2F1177352_ecobag-estampa-de-pizza-101453156_l4_638841380978258987.webp&w=750&q=100"
+              ],
+              descricao: "bolsa estilo ecobag off-white com estampa vermelha de pizza",
+              categoria: ["masculino", "feminino"],
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 35,
+              nome: "Meia quadriculada smiles",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F77%2F1177201_meia-quadriculada-smiles-101447493_l1_638841384725189606.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F77%2F1177201_meia-quadriculada-smiles-101447493_l2_638841384755201371.webp&w=750&q=100"
+              ],
+              descricao: "meia preta de cano médio com estampa quadriculada preta e branca, com smiles.",
+              categoria: ["masculino", "feminino"],
+              tamanhos: { Unico: true }
+            },
+            {
+              id: 36,
+              nome: "Boné marrom delta",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176350_bone-estonado-racing-101424478_l1_638814659488065104.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176350_bone-estonado-racing-101424478_l2_638814659518459970.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176350_bone-estonado-racing-101424478_l6_638814659642895114.webp&w=750&q=100"
+              ],
+              descricao: "boné marrom estonado com estampa de adesivo com escrito \"delta co.\" e bordado de número na lateral",
+              categoria: ["masculino", "feminino"],
+              tamanhos: { Unico: true }
+            },
+            {
+              id: 37,
+              nome: "Bandana Paisley",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176349_bandana-paisley-verde-seco_l5_638833475678190512.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176349_bandana-paisley-verde-seco_l8_638833475756129006.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176349_bandana-paisley-verde-seco_l6_638833475703914085.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176349_bandana-paisley-verde-seco_l9_638833475782353382.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176349_bandana-paisley-verde-seco_l7_638833475726980806.webp&w=750&q=100"
+              ],
+              descricao: "bandana com estampa Paisley",
+              categoria: ["masculino", "feminino"],
+              tamanhos: { Unico: true }
+            },
+            {
+              id: 38,
+              nome: "Meia roxa estátua",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F49%2F1149908_meia-bubble-davi-101314842_l1_638781618385438591.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F49%2F1149908_meia-bubble-davi-101314842_l2_638781618454421654.webp&w=750&q=100"
+              ],
+              descricao: "meia de cano médio roxa com estampa de estátua de davi com bola de chiclete",
+              categoria: ["masculino", "feminino"],
+              tamanhos: { Unico: true }
+            },
+            {
+              id: 39,
+              nome: "Cinto preto ilhós duplo",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F48%2F1148834_cinto-dupla-face-101287522_l2_638786927096326060.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F48%2F1148834_cinto-dupla-face-101287522_l1_638786927070851615.webp&w=750&q=100"
+              ],
+              descricao: "cinto básico preto com detalhes de ilhós duplo",
+              categoria: ["masculino", "feminino"],
+              tamanhos: { Unico: true }
+            },
+            {
+              id: 40,
+              nome: "Conjunto anéis prateados lua e estrelas",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176935_kit-de-aneis-new-mistico-101438597_l2_638828400996854505.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176935_kit-de-aneis-new-mistico-101438597_z3_638828401228773835.webp&w=1080&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176935_kit-de-aneis-new-mistico-101438597_z4_638828401266910500.webp&w=1080&q=100"
+              ],
+              descricao: "conjunto com 5 anéis prateados com elementos do universo, lua, estrelas e brilhos",
+              categoria: ["masculino", "feminino"],
+              tamanhos: { Unico: true }
+            },
+            {
+              id: 41,
+              nome: "Cinto estampado vaquinha",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F49%2F1149984_cinto-animal-print-101320601_l5_638834410550231770.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F49%2F1149984_cinto-animal-print-101320601_l6_638834410574810542.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F49%2F1149984_cinto-animal-print-101320601_l4_638834410526028555.webp&w=750&q=100"
+              ],
+              descricao: "cinto com fivela prateada com estampa de vaquinha e textura de pelinhos, dentro da tendência do animal print",
+              categoria: ["masculino", "feminino"],
+              tamanhos: { Unico: true }
+            },
+            {
+              id: 42,
+              nome: "Conjunto 2 colares de rosa",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176360_kit-de-colar-de-flor-101424515_l4_638827519708114394.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176360_kit-de-colar-de-flor-101424515_l3_638827519687983082.webp&w=750&q=100"
+              ],
+              descricao: "conjunto com dois colares prateados, um mais curto em corrente de rosas e uma corrente lisa com pingente de rosa",
+              categoria: ["masculino", "feminino"],
+            tamanhos: { Unico: true }
+            },
+            {
+              id: 43,
+              nome: "Brinco argola pingentes chaves",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F75%2F1175972_brinco-chaves-malu-101410439_l4_638804970306497323.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F75%2F1175972_brinco-chaves-malu-101410439_l3_638804970282701667.webp&w=750&q=100"
+              ],
+              descricao: "brinco de meia argola dourada com pingentes de chave trazendo o mix tendência entre dourado e prateado.",
+              categoria: ["masculino", "feminino"],
+            tamanhos: { Unico: true }
+            },
+            {
+              id: 44,
+              nome: "Conjunto 2 colares fun",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F77%2F1177118_kit-2-col-corrente-smiles-101442596_l2_638823069331959897.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F77%2F1177118_kit-2-col-corrente-smiles-101442596_l1_638823069298859072.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F77%2F1177118_kit-2-col-corrente-smiles-101442596_l3_638823069363641805.webp&w=750&q=100"
+              ],
+              descricao: "conjunto com dois colares em tom onix, uma corrente lisa menor e uma corrente com pingentes de smiles",
+              categoria: ["masculino", "feminino"],
+              tamanhos: { Unico: true }
+            },
+            {
+              id: 45,
+              nome: "Conjunto 2 colares prateados cartas",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176351_kit-2-col-ping-cartas-101424494_l1_638817919631818251.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176351_kit-2-col-ping-cartas-101424494_l2_638817919658403182.webp&w=750&q=100"
+              ],
+              descricao: "conjunto com dois colares prateados, 1 corrente lisa e 1 corrente com pingente prateado de cartas de baralho",
+              categoria: ["masculino", "feminino"],
+            tamanhos: { Unico: true }
+            },
+            {
+              id: 46,
+              nome: "Conjunto duas pulseiras smile prateadas",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176881_kit-2-pulseira-corrente-smile-101436452_l2_638821511078395002.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F76%2F1176881_kit-2-pulseira-corrente-smile-101436452_l4_638821511118034413.webp&w=750&q=100"
+              ],
+              descricao: "conjunto com duas pulseiras, uma em corrente tom onix e outra prateada com pingentes de smile",
+              categoria: ["masculino", "feminino"],
+              tamanhos: { Unico: true }
+            },
+            {
+              id: 47,
+              nome: "Colar mix de correntes pingente preto",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F77%2F1177156_colar-mix-correntes-pingente-preto-101445244_l2_638823060430221769.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F77%2F1177156_colar-mix-correntes-pingente-preto-101445244_l1_638823060394985773.webp&w=750&q=100"
+              ],
+              descricao: "colar de correntes prateadas com diferentes expessuras e pingente de círculo preto",
+              categoria: ["masculino", "feminino"],
+              tamanhos: { Unico: true }
+            },
+            {
+              id: 48,
+              nome: "Cinto marrom fivela prateada",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F44%2F1144619_cinto-marrom-fivela-prateada_l4_638733098595732532.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F44%2F1144619_cinto-marrom-fivela-prateada_l3_638733098534745921.webp&w=750&q=100"
+              ],
+              descricao: "cinto em poliuretano marrom com fivela e aplicações prateadas, trazendo uma pegada da tendência western",
+              categoria: ["masculino", "feminino"],
+              tamanhos: { Unico: true }
+            },
+            {
+              id: 49,
+              nome: "Cinto trançado preto",
+              preco: 59.90,
+              imagens: [
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F36%2F1136071_cinto-basico-101044539_l3_638476606639459999.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F36%2F1136071_cinto-basico-101044539_l2_638476606617859969.webp&w=750&q=100",
+                "https://www.youcom.com.br/_next/image?url=https%3A%2F%2Fimg.youcom.com.br%2FCustom%2FContent%2FProducts%2F11%2F36%2F1136071_cinto-basico-101044539_l1_638476606603859924.webp&w=750&q=100"
+              ],
+              descricao: "cinto preto com tiras trançadas e acabamentos em poliuretano, tecido sintético com aspecto de couro",
+              categoria: ["masculino", "feminino"],
+              tamanhos: { Unico: true }
+            },
+            {
+              id: 50,
+              nome: "Vestido Curto em Tule com Decote Cruzado e Alça Pendurada Preto",
+              preco: 225.00,
+              imagens: [
+                "https://img.lojasrenner.com.br/item/928646052/original/3.jpg",
+                "https://img.lojasrenner.com.br/item/928646052/original/4.jpg",
+                "https://img.lojasrenner.com.br/item/928646052/original/5.jpg",
+                "https://img.lojasrenner.com.br/item/928646052/original/6.jpg",
+                "https://img.lojasrenner.com.br/item/928646052/original/12.jpg"
+              ],
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 51,
+              nome: "Vestido New Midi em Tule com Decote Degagê Marrom",
+              preco: 165.00,
+              imagens: [
+                "https://img.lojasrenner.com.br/item/929436541/original/3.jpg",
+                "https://img.lojasrenner.com.br/item/929436541/original/5.jpg",
+                "https://img.lojasrenner.com.br/item/929436541/original/11.jpg",
+                "https://img.lojasrenner.com.br/item/929436541/original/4.jpg"
+              ],
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 52,
+              nome: "Vestido Midi com Manga Bufante Estampa Listrada e Amarração na Cintura Preto",
+              preco: 215.00,
+              imagens: [
+                "https://img.lojasrenner.com.br/item/928050099/original/3.jpg",
+                "https://img.lojasrenner.com.br/item/928050099/original/4.jpg",
+                "https://img.lojasrenner.com.br/item/928050099/original/5.jpg",
+                "https://img.lojasrenner.com.br/item/928050099/original/7.jpg",
+                "https://img.lojasrenner.com.br/item/928050099/original/12.jpg"
+              ],
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 53,
+              nome: "Vestido Evasê Longo em Tricoline Listrado com Amarração Marrom",
+              preco: 99.00,
+              imagens: [
+                "https://img.lojasrenner.com.br/item/929155159/original/3.jpg",
+                "https://img.lojasrenner.com.br/item/929155159/original/4.jpg",
+                "https://img.lojasrenner.com.br/item/929155159/original/5.jpg",
+                "https://img.lojasrenner.com.br/item/929155159/original/7.jpg",
+                "https://img.lojasrenner.com.br/item/929155159/original/8.jpg",
+                "https://img.lojasrenner.com.br/item/929155159/original/13.jpg",
+                "https://img.lojasrenner.com.br/item/929155159/original/14.jpg"
+              ],
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 54,
+              nome: "Vestido Godê em Tricoline com Listras na Saia Azul",
+              preco: 200.00,
+              imagens: [
+                "https://img.lojasrenner.com.br/item/929260573/original/3.jpg",
+                "https://img.lojasrenner.com.br/item/929260573/original/4.jpg",
+                "https://img.lojasrenner.com.br/item/929260573/original/5.jpg",
+                "https://img.lojasrenner.com.br/item/929260573/original/6.jpg",
+                "https://img.lojasrenner.com.br/item/929260573/original/13.jpg",
+                "https://img.lojasrenner.com.br/item/929260573/original/14.jpg"
+              ],
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 55,
+              nome: "Vestido New Midi em Tule Xadrez com Pontas na Barra Marrom",
+              preco: 215.00,
+              imagens: [
+                "https://img.lojasrenner.com.br/item/929301734/original/3.jpg",
+                "https://img.lojasrenner.com.br/item/929301734/original/4.jpg",
+                "https://img.lojasrenner.com.br/item/929301734/original/5.jpg",
+                "https://img.lojasrenner.com.br/item/929301734/original/11.jpg",
+                "https://img.lojasrenner.com.br/item/929301734/original/13.jpg",
+                "https://img.lojasrenner.com.br/item/929301734/original/14.jpg",
+                "https://img.lojasrenner.com.br/item/929301734/original/15.jpg"
+              ],
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 56,
+              nome: "Vestido New Midi com Decote nas Costas e Fenda Verde",
+              preco: 123.00,
+              imagens: [
+                "https://img.lojasrenner.com.br/item/929293172/original/3.jpg",
+                "https://img.lojasrenner.com.br/item/929293172/original/4.jpg",
+                "https://img.lojasrenner.com.br/item/929293172/original/5.jpg",
+                "https://img.lojasrenner.com.br/item/929293172/original/13.jpg",
+                "https://img.lojasrenner.com.br/item/929293172/original/14.jpg"
+              ],
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 57,
+              nome: "Vestido New Midi em Tule com Estampa Abstrata e Costas Abertas Marrom",
+              preco: 67.99,
+              imagens: [
+                "https://img.lojasrenner.com.br/item/929628331/original/3.jpg",
+                "https://img.lojasrenner.com.br/item/929628331/original/4.jpg",
+                "https://img.lojasrenner.com.br/item/929628331/original/5.jpg",
+                "https://img.lojasrenner.com.br/item/929628331/original/11.jpg",
+                "https://img.lojasrenner.com.br/item/929628331/original/12.jpg",
+                "https://img.lojasrenner.com.br/item/929628331/original/13.jpg",
+                "https://img.lojasrenner.com.br/item/929628331/original/14.jpg",
+                "https://img.lojasrenner.com.br/item/929628331/original/15.jpg"
+              ],
+              categoria: "feminino",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: true }
+            },
+            {
+              id: 58,
+              nome: "Calça Super Baggy em Jeans com Lavagem Dirty e Cinto Faixa Verde",
+              preco: 125.90,
+              imagens: [
+                "https://img.lojasrenner.com.br/item/928710376/original/3.jpg",
+                "https://img.lojasrenner.com.br/item/928710376/original/4.jpg",
+                "https://img.lojasrenner.com.br/item/928710376/original/5.jpg",
+                "https://img.lojasrenner.com.br/item/928710376/original/6.jpg",
+                "https://img.lojasrenner.com.br/item/928710376/original/11.jpg",
+                "https://img.lojasrenner.com.br/item/928710376/original/12.jpg"
+              ],
+              categoria: "masculino",
+              descricao: "Calça Super Baggy em Jeans na Coloração Verde com Lavagem Dirty e Cinto Faixa Verde",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: false, G2: false }
+            },
+            {
+              id: 59,
+              nome: "Bermuda Jorts Super Baggy em Jeans com Cinto Amarração Cinza",
+              preco: 119.90,
+              imagens: [
+                "https://img.lojasrenner.com.br/item/928064503/original/3.jpg",
+                "https://img.lojasrenner.com.br/item/928064503/original/4.jpg",
+                "https://img.lojasrenner.com.br/item/928064503/original/5.jpg",
+                "https://img.lojasrenner.com.br/item/928064503/original/6.jpg",
+                "https://img.lojasrenner.com.br/item/928064503/original/7.jpg",
+                "https://img.lojasrenner.com.br/item/928064511/original/12.jpg",
+                "https://img.lojasrenner.com.br/item/928064511/original/13.jpg"
+              ],
+              categoria: "masculino",
+              descricao: "Bermuda Jorts Super Baggy em Jeans na Coloração Cinza com Cinto Amarração Cinza",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: false }
+            },
+            {
+              id: 60,
+              nome: "Adidas Handball Spezial X Sporty & Rich Pink Gun",
+              preco: 759.99,
+              imagens: [
+                "https://yourid.jetassets.com.br/produto/multifotos/hd/20250523172306_7631992369_DZ.jpg?ims=fit-in/1500x/filters:quality(100):format(webp)",
+                "https://yourid.jetassets.com.br/produto/multifotos/hd/20250523172307_3411996589_DMZ.jpg?ims=fit-in/1500x/filters:quality(100):format(webp)",
+                "https://yourid.jetassets.com.br/produto/multifotos/hd/20250523172307_6958993042_DMZ.jpg?ims=fit-in/1500x/filters:quality(100):format(webp)",
+                "https://yourid.jetassets.com.br/produto/multifotos/hd/20250523172308_5827994173_DMZ.jpg?ims=fit-in/1500x/filters:quality(100):format(webp)"
+              ],
+              categoria: "feminino",
+              descricao: "Clean, confiante e estiloso. O tênis adidas Handball Spezial garante seu status de ícone da moda moderna com design elegante e estilo versátil.",
+              tamanhos: { 36: true, 37: true, 38: true, 39: false, 40: true, 41: true, 42: false, 43: true, 44: false, 45: true }
+            },
+            {
+              id: 61,
+              nome: "Tênis Adidas Superstar II Cloud White",
+              preco: 759.99,
+              imagens: [
+                "https://yourid.jetassets.com.br/produto/multifotos/hd/20250429163428_6781993219_DZ.jpg?ims=fit-in/1500x/filters:quality(100):format(webp)",
+                "https://yourid.jetassets.com.br/produto/multifotos/hd/20250429163429_198999802_DMZ.jpg?ims=fit-in/1500x/filters:quality(100):format(webp)",
+                "https://yourid.jetassets.com.br/produto/multifotos/hd/20250429163429_1094998906_DMZ.jpg?ims=fit-in/1500x/filters:quality(100):format(webp)",
+                "https://yourid.jetassets.com.br/produto/multifotos/hd/20250429163430_3270996730_DMZ.jpg?ims=fit-in/1500x/filters:quality(100):format(webp)"
+              ],
+              categoria: ["masculino", "feminino"],
+              descricao: "Faça parte da lenda. Os tênis adidas Superstar II vêm deixando uma marca indelével no esporte, na música e na cultura de rua há mais de 50 anos.",
+              tamanhos: { 36: true, 37: true, 38: true, 39: false, 40: true, 41: true, 42: false, 43: true, 44: true, 45: true, 46: true }
+            },
+            {
+              id: 62,
+              nome: "Tênis Converse Chuck Taylor 70s Hi Branco",
+              preco: 759.99,
+              imagens: [
+                "https://yourid.jetassets.com.br/produto/multifotos/hd/20241007085154_940999060_DZ.jpg?ims=fit-in/1500x/filters:quality(100):format(webp)",
+                "https://yourid.jetassets.com.br/produto/multifotos/hd/20241007085155_1604998396_DMZ.jpg?ims=fit-in/1500x/filters:quality(100):format(webp)",
+                "https://yourid.jetassets.com.br/produto/multifotos/hd/20241007085155_9251990749_DMZ.jpg?ims=fit-in/1500x/filters:quality(100):format(webp)"
+              ],
+              categoria: "feminino",
+              descricao: "Tênis Converse Chuck Taylor 70s Hi confeccionado em tecido canvas de algodão tipo lona vintage resistente.",
+              tamanhos: { 36: true, 37: true, 38: true, 39: true, 40: true, 41: true, 42: false, 43: false, 44: true, 45: false, 46: true }
+            },
+            {
+              id: 63,
+              nome: "Camiseta Mad Dakar Off White",
+              preco: 120.00,
+              imagens: [
+                "https://madenlatados.com.br/cdn/shop/files/MG_0076copiar.jpg?v=1742355200&width=713",
+                "https://madenlatados.com.br/cdn/shop/files/MG_0077copiar.jpg?v=1742355200&width=713",
+                "https://madenlatados.com.br/cdn/shop/files/preselect_MAD_DROP01_202513720.jpg?v=1742355217&width=713",
+                "https://madenlatados.com.br/cdn/shop/files/preselect_MAD_DROP01_202513721.jpg?v=1742355217&width=713"
+              ],
+              categoria: "masculino",
+              descricao: "Camiseta de manga curta branca com o simbolo da dakar e escrita 'mad' na frente e '888' grande nas costas",
+              tamanhos: { PP: true, P: true, M: true, G: true, GG: true, G1: true, G2: false, G3: false }
+            },
+          ];
+
+  // Função para pegar o id do produto pela URL
+  function getProdutoId() {
+    const params = new URLSearchParams(window.location.search);
+    return parseInt(params.get("id"));
+  }
+
+  // Mostrar detalhes do produto
+  const idProduto = getProdutoId();
+  const produto = produtos.find(p => p.id === idProduto);
+
+  // Qndo nao encontrar o produto voltar p/ tela inicial 
+  if (!produto) {
+    alert("Produto não encontrado");
+    window.location.href = "index.html";
+  } else {
+    document.getElementById("nome-produto").textContent = produto.nome;
+    document.getElementById("descricao-produto").textContent = produto.descricao;
+    document.getElementById("preco-produto").textContent = produto.preco.toFixed(2);
+
+    // Galeria
+    let indiceAtual = 0;
+    const imagemPrincipal = document.getElementById("imagem-principal");
+    const galeriaMiniaturas = document.getElementById("galeria-miniaturas");
+    const btnEsquerda = document.getElementById("btn-esquerda");
+    const btnDireita = document.getElementById("btn-direita");
+
+    function atualizarImagemPrincipal() {
+      imagemPrincipal.src = produto.imagens[indiceAtual];
+      [...galeriaMiniaturas.children].forEach((img, i) => {
+        img.classList.toggle("selecionada", i === indiceAtual);
+      });
+    }
+
+    // Criar miniaturas
+    produto.imagens.forEach((url, i) => {
+      const img = document.createElement("img");
+      img.src = url;
+      if (i === 0) img.classList.add("selecionada");
+      img.addEventListener("click", () => {
+        indiceAtual = i;
+        atualizarImagemPrincipal();
+      });
+      galeriaMiniaturas.appendChild(img);
+    });
+
+    imagemPrincipal.src = produto.imagens[0];
+
+    // Navegação setas
+    btnEsquerda.addEventListener("click", () => {
+      indiceAtual = (indiceAtual - 1 + produto.imagens.length) % produto.imagens.length;
+      atualizarImagemPrincipal();
+    });
+    btnDireita.addEventListener("click", () => {
+      indiceAtual = (indiceAtual + 1) % produto.imagens.length;
+      atualizarImagemPrincipal();
+    });
+
+    // Mostrar tamanhos
+    const listaTamanhos = document.getElementById("lista-tamanhos");
+    let tamanhoSelecionado = null;
+    for (const [tam, disponivel] of Object.entries(produto.tamanhos)) {
+      const btnTam = document.createElement("button");
+      btnTam.textContent = tam;
+      btnTam.disabled = !disponivel;
+      if (!disponivel) btnTam.classList.add("indisponivel");
+      btnTam.addEventListener("click", () => {
+        if (!btnTam.disabled) {
+          // Deselect others
+          [...listaTamanhos.children].forEach(b => b.classList.remove("selecionado"));
+          btnTam.classList.add("selecionado");
+          tamanhoSelecionado = tam;
+          document.getElementById("btn-adicionar-carrinho").disabled = false;
+        }
+      });
+      listaTamanhos.appendChild(btnTam);
+    }
+
+    // Adicionar ao carrinho
+    document.getElementById("btn-adicionar-carrinho").addEventListener("click", () => {
+      if (!tamanhoSelecionado) return alert("Selecione um tamanho");
+      adicionarAoCarrinho({
+        id: produto.id,
+        nome: produto.nome,
+        preco: produto.preco,
+        tamanho: tamanhoSelecionado,
+        imagem: produto.imagens[0],
+        quantidade: 1
+      });
+      alert("Produto adicionado ao carrinho!");
+    });
+  }
+
+  // Botão abrir/fechar carrinho
+  document.getElementById("abrir-carrinho").addEventListener("click", () => {
+    abrirCarrinho();
+  });
+  document.getElementById("fechar-carrinho").addEventListener("click", () => {
+    fecharCarrinho();
+  });
+
+</script>
+</body>
+</html>
